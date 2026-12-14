@@ -1,2 +1,59 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cream: #fff7ea;
+  --color-parchment: #fbeed3;
+  --color-tomato: #b93a1e;
+  --color-tomato-dark: #97301a;
+  --color-flame: #e4570b;
+  --color-ember: #f08a1d;
+  --color-cheese: #f5b544;
+  --color-ink: #241611;
+  --color-coal: #180f0a;
+  --color-basil: #3c7355;
+  --color-sand: #efe0c8;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --animate-spin-slow: spin 18s linear infinite;
+  --shadow-warm: 0 10px 30px -12px rgb(150 60 20 / 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.dark body {
+  background: var(--color-coal);
+  color: #f5ede4;
+}
+
+::selection {
+  background: var(--color-flame);
+  color: #fff;
+}
+
+/* Pizzeria checkerboard strip, used as a thin divider under header/hero */
+.checker-strip {
+  height: 12px;
+  background-image: repeating-conic-gradient(var(--color-tomato) 0% 25%, var(--color-cream) 0% 50%);
+  background-size: 24px 24px;
+}
+
+/* Dotted leader between a label and its value (menu-board style) */
+.dot-leader {
+  background-image: radial-gradient(circle, rgb(36 22 17 / 0.35) 1px, transparent 1.2px);
+  background-size: 10px 2px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+.dark .dot-leader {
+  background-image: radial-gradient(circle, rgb(245 237 228 / 0.35) 1px, transparent 1.2px);
+}
