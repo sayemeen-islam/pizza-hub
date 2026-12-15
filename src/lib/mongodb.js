@@ -10,8 +10,11 @@ import { MongoClient } from "mongodb";
  *   concurrent first requests await the same connection instead of racing.
  * - If the cached client's topology has been closed (hasBeenClosed), it is
  *   discarded and replaced — a closed MongoClient can never reconnect.
- * - If connect() fails, the cache entry is cleared so the next request can
- *   retry with a fresh client instead of reusing a rejected promise forever.
+ * - If connect() fails, only the cached promise is cleared (the client is
+ *   kept: the adapter captured it at startup, and the driver safely retries
+ *   connect() on the same client with a fresh topology — verified against
+ *   driver 7.10.0). Clearing the client instead would leave Better Auth
+ *   bound to a different instance than the cache.
  * - The shared client is NEVER closed by application code. Closing is only
  *   for standalone scripts (e.g. scripts/seed-demo.mjs) with their own client.
  */
@@ -28,13 +31,12 @@ function createClient() {
   }
   const client = new MongoClient(process.env.MONGODB_URI);
   const promise = client.connect();
-  // Clear the cache on failure (and swallow here to avoid an unhandled
-  // rejection when nobody has awaited yet); awaiting callers still see it.
+  // Clear only the promise on failure (and swallow here to avoid an
+  // unhandled rejection when nobody has awaited yet); awaiting callers
+  // still see it. The client itself is retained for the adapter — a later
+  // ensureMongoConnected() retries connect() on this same instance.
   promise.catch(() => {
-    if (cache.client === client) {
-      cache.client = null;
-      cache.promise = null;
-    }
+    if (cache.promise === promise) cache.promise = null;
   });
   cache.client = client;
   cache.promise = promise;
@@ -50,8 +52,25 @@ export function getMongoClient() {
   return cache.client;
 }
 
+/**
+ * Await a healthy connection on the shared client before use.
+ *
+ * Why not rely on the driver's lazy auto-connect? In driver 7.10.0,
+ * autoConnect() only connects when `client.topology == null`
+ * (lib/operations/execute_operation.js). After a failed connect() the
+ * driver closes its topology but retains the closed object, so subsequent
+ * operations reuse it and throw MongoTopologyClosedError permanently.
+ * An explicit connect() call avoids that trap: it joins the in-flight
+ * attempt, returns immediately when already connected, and creates a
+ * fresh topology when the retained one is closed/disconnected.
+ */
+export async function ensureMongoConnected() {
+  const client = getMongoClient();
+  await client.connect();
+  return client;
+}
+
 export async function getDb() {
-  getMongoClient();
-  const client = await cache.promise;
+  const client = await ensureMongoConnected();
   return client.db(process.env.MONGODB_DB_NAME || "PizzaHub");
 }

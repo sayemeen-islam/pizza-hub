@@ -6,6 +6,7 @@ import { getMongoClient } from "./mongodb";
 // Shared, reusable client (see src/lib/mongodb.js). It is connected once and
 // never closed by application code; a closed cached client is replaced.
 const client = getMongoClient();
+export const mongoClient = client;
 const db = client.db(process.env.MONGODB_DB_NAME || "PizzaHub");
 
 const baseURL = (process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(/\/$/, "");
