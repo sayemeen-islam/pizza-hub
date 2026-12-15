@@ -17,10 +17,28 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
 
-  useEffect(() => {
-    if (!session?.user) return;
-    apiFetch("/api/users/me").then((r) => setMe(r.data)).catch(() => setMe(session.user));
-  }, [session]);
+useEffect(() => {
+  if (!session?.user?.id) return;
+
+  let cancelled = false;
+
+  apiFetch("/api/users/me")
+    .then((r) => {
+      if (!cancelled) {
+        setMe({
+          userId: session.user.id,
+          data: r.data,
+        });
+      }
+    })
+    .catch(() => {
+      // Fall back to session.user
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, [session?.user?.id]);
 
   const handleSignOut = async () => {
     await signOut();
@@ -30,7 +48,12 @@ export default function Navbar() {
     router.refresh();
   };
 
-  const user = session?.user ? me || session.user : null;
+const user =
+  session?.user
+    ? me?.userId === session.user.id
+      ? me.data
+      : session.user
+    : null;
   const dash = user ? dashboardPath(user.role) : "/sign-in";
 
   return (
