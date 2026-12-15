@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Flame, Leaf, Beef, Sparkles, Drumstick, CakeS
 import MenuCard from "@/components/MenuCard";
 import Reveal from "@/components/Reveal";
 import { CATEGORIES } from "@/lib/api";
+import OpenKitchenButton from "@/components/OpenKitchenButton";
 
 const SERVER_URL = (process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000").replace(/\/$/, "");
 
@@ -69,9 +70,7 @@ export default async function Home() {
               <Link href="/menu" className="inline-flex items-center gap-2 rounded-full bg-tomato px-6 py-3 font-semibold text-white shadow-warm transition hover:bg-flame">
                 Explore Pizza Menu <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/sign-up" className="inline-flex items-center gap-2 rounded-full border border-cream/35 px-6 py-3 font-semibold transition hover:bg-white/10">
-                Open your kitchen
-              </Link>
+              <OpenKitchenButton />
             </div>
             <div className="mt-10 flex flex-wrap gap-x-7 gap-y-2 text-sm text-cream/75">
               <span className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-cheese" /> 30–45 min average delivery</span>

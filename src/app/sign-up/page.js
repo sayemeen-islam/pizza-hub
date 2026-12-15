@@ -106,7 +106,7 @@ const submit = async (e) => {
           )}
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-ink/80 dark:text-white/80">Profile image (optional)</span>
-            <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] || null)} className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-sand file:px-4 file:py-2 file:text-sm file:font-semibold hover:file:bg-parchment" />
+            <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] || null)} className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-sand dark:file:bg-coal file:px-4 file:py-2 file:text-sm file:font-semibold hover:file:bg-parchment dark:hover:file:bg-ink" />
           </label>
           <Button type="submit" className="w-full" disabled={loading}>{loading ? <><Spinner /> Creating account…</> : "Sign Up"}</Button>
         </form>
