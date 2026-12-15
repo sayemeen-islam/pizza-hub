@@ -12,6 +12,11 @@ export const CATEGORIES = [
 
 let tokenCache = { token: null, expiresAt: 0 };
 
+// Clear previously cached access token
+export function clearTokenCache() {
+  tokenCache = { token: null, expiresAt: 0 };
+}
+
 export async function getAccessToken(force = false) {
   if (!force && tokenCache.token && Date.now() < tokenCache.expiresAt) return tokenCache.token;
   try {

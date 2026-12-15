@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Pizza } from "lucide-react";
 import { signUp } from "@/lib/auth-client";
-import { apiFetch, dashboardPath, uploadToImgBB } from "@/lib/api";
+import { apiFetch, dashboardPath, uploadToImgBB, clearTokenCache  } from "@/lib/api";
 import { Button, Card, Input, Select, Spinner } from "@/components/ui";
 
 function validatePassword(pw) {
@@ -23,36 +23,49 @@ function SignUpForm() {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const submit = async (e) => {
-    e.preventDefault();
-    const pwError = validatePassword(form.password);
-    if (pwError) return toast.error(pwError);
-    setLoading(true);
-    try {
-      let image;
-      if (file) image = await uploadToImgBB(file);
-      const { error } = await signUp.email({
-        name: form.name,
-        email: form.email,
-        password: form.password,
-        image,
-        role: form.role,
-        businessName: form.role === "vendor" ? form.businessName : undefined,
-      });
-      if (error) { setLoading(false); return toast.error(error.message || "Sign up failed"); }
-      toast.success("Account created — welcome to PizzaHub!");
-      try {
-        const r = await apiFetch("/api/users/me");
-        router.push(dashboardPath(r.data.role));
-      } catch {
-        router.push("/dashboard/customer");
-      }
-      router.refresh();
-    } catch (err) {
+const submit = async (e) => {
+  e.preventDefault();
+  const pwError = validatePassword(form.password);
+  if (pwError) return toast.error(pwError);
+
+  setLoading(true);
+
+  try {
+    let image;
+    if (file) image = await uploadToImgBB(file);
+
+    const { error } = await signUp.email({
+      name: form.name,
+      email: form.email,
+      password: form.password,
+      image,
+      role: form.role,
+      businessName: form.role === "vendor" ? form.businessName : undefined,
+    });
+
+    if (error) {
       setLoading(false);
-      toast.error(err.message || "Sign up failed");
+      return toast.error(error.message || "Sign up failed");
     }
-  };
+
+    // Clear any previously cached access token
+    clearTokenCache();
+
+    toast.success("Account created — welcome to PizzaHub!");
+
+    try {
+      const r = await apiFetch("/api/users/me");
+      router.push(dashboardPath(r.data.role));
+    } catch {
+      router.push("/dashboard/customer");
+    }
+
+    router.refresh();
+  } catch (err) {
+    setLoading(false);
+    toast.error(err.message || "Sign up failed");
+  }
+};
 
   return (
     <div className="mx-auto grid max-w-5xl items-stretch gap-6 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-16">

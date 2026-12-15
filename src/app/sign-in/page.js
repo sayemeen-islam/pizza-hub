@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Pizza } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
-import { apiFetch, dashboardPath } from "@/lib/api";
+import { apiFetch, dashboardPath, clearTokenCache } from "@/lib/api";
 import { Button, Card, Input, Spinner } from "@/components/ui";
 
 function GoogleIcon() {
@@ -36,15 +36,25 @@ function SignInForm() {
     router.refresh();
   };
 
-  const submit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    const { error } = await signIn.email({ email: form.email, password: form.password });
-    setLoading(false);
-    if (error) return toast.error(error.message || "Invalid email or password");
-    toast.success("Welcome back!");
-    await afterLogin();
-  };
+const submit = async (e) => {
+  e.preventDefault();
+  setLoading(true);
+
+  const { error } = await signIn.email({
+    email: form.email,
+    password: form.password,
+  });
+
+  setLoading(false);
+
+  if (error) return toast.error(error.message || "Invalid email or password");
+
+  // Clear the previous user's cached token
+  clearTokenCache();
+
+  toast.success("Welcome back!");
+  await afterLogin();
+};
 
   const google = async () => {
     await signIn.social({ provider: "google", callbackURL: next || "/" });
