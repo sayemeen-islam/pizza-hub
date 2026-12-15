@@ -1,20 +1,21 @@
 import { betterAuth } from "better-auth";
 import { jwt } from "better-auth/plugins";
-import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { getMongoClient } from "./mongodb";
 
-// Reusable cached MongoClient (module-level singleton for dev HMR + serverless reuse)
-const globalForMongo = globalThis;
-if (!globalForMongo._pizzaHubMongoClient) {
-  globalForMongo._pizzaHubMongoClient = new MongoClient(process.env.MONGODB_URI);
-}
-const client = globalForMongo._pizzaHubMongoClient;
-const db = client.db("PizzaHub");
+// Shared, reusable client (see src/lib/mongodb.js). It is connected once and
+// never closed by application code; a closed cached client is replaced.
+const client = getMongoClient();
+const db = client.db(process.env.MONGODB_DB_NAME || "PizzaHub");
 
 const baseURL = (process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(/\/$/, "");
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db, { client }),
+  // Passing `client` would enable the adapter's withTransaction wrapper,
+  // whose internal retries amplify Atlas primary-election windows
+  // (ReplicaSetNoPrimary). Auth flows here need no multi-document
+  // transactions, so run operations directly on the shared connection.
+  database: mongodbAdapter(db, { client, transaction: false }),
   baseURL,
   emailAndPassword: {
     enabled: true,
