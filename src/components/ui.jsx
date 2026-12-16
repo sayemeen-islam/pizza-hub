@@ -73,8 +73,8 @@ export function EmptyState({ title, message, action }) {
 export function PageHeader({ title, subtitle, action }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="font-display text-3xl font-black tracking-tight sm:text-4xl">{title}</h1>
+      <div className="min-w-0">
+        <h1 className="break-words font-display text-3xl font-black tracking-tight sm:text-4xl">{title}</h1>
         {subtitle && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink/60 dark:text-white/60">{subtitle}</p>}
       </div>
       {action}

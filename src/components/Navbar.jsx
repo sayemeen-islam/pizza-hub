@@ -58,12 +58,12 @@ const user =
 
   return (
     <header className="sticky top-0 z-50 bg-cream/95 shadow-[0_1px_0_rgb(36_22_17/0.08)] backdrop-blur dark:bg-coal/95 dark:shadow-[0_1px_0_rgb(255_255_255/0.08)]">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 -rotate-3 items-center justify-center rounded-xl bg-tomato text-white shadow-warm">
+      <nav className="mx-auto flex h-16 w-full min-w-0 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
+        <Link href="/" className="flex min-w-0 items-center gap-2">
+          <span className="flex h-9 w-9 shrink-0 -rotate-3 items-center justify-center rounded-xl bg-tomato text-white shadow-warm">
             <Pizza className="h-5 w-5" />
           </span>
-          <span className="font-display text-[22px] font-black tracking-tight">
+          <span className="hidden font-display text-[22px] font-black tracking-tight min-[360px]:block">
             Pizza<span className="italic text-tomato">Hub</span>
           </span>
         </Link>
@@ -71,10 +71,9 @@ const user =
         <div className="hidden items-center gap-6 text-sm font-medium md:flex">
           <Link href="/" className="hover:text-tomato">Home</Link>
           <Link href="/menu" className="hover:text-tomato">Browse Menu</Link>
-          {user && <Link href={dash} className="hover:text-tomato">Dashboard</Link>}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button onClick={toggle} aria-label="Toggle theme" className="rounded-full p-2 hover:bg-ink/5 dark:hover:bg-white/10">
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
@@ -138,15 +137,7 @@ const user =
           <div className="flex flex-col gap-1 text-sm font-medium">
             <Link href="/" onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 hover:bg-ink/5 dark:hover:bg-white/10">Home</Link>
             <Link href="/menu" onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 hover:bg-ink/5 dark:hover:bg-white/10">Browse Menu</Link>
-            {user ? (
-              <>
-                <Link href={dash} onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 hover:bg-ink/5 dark:hover:bg-white/10">Dashboard</Link>
-                {user.role !== "admin" && (
-                  <Link href={`${dash}/profile`} onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 hover:bg-ink/5 dark:hover:bg-white/10">Profile Settings</Link>
-                )}
-                <button onClick={handleSignOut} className="rounded-lg px-3 py-2 text-left text-tomato">Logout</button>
-              </>
-            ) : (
+            {!user && (
               <>
                 <Link href="/sign-in" onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 hover:bg-ink/5 dark:hover:bg-white/10">Sign In</Link>
                 <Link href="/sign-up" onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 hover:bg-ink/5 dark:hover:bg-white/10">Sign Up</Link>

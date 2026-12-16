@@ -23,7 +23,7 @@ function AlertDialogContent({ className, ...props }) {
       <AlertDialogOverlay />
       <AlertDialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 grid w-full max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-3xl border border-ink/10 bg-white p-6 shadow-warm dark:border-white/10 dark:bg-coal sm:rounded-3xl",
+          "fixed left-1/2 top-1/2 z-50 grid w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-3xl border border-ink/10 bg-white p-6 shadow-warm dark:border-white/10 dark:bg-coal sm:rounded-3xl",
           className
         )}
         {...props}

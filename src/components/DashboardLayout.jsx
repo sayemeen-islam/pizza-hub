@@ -72,18 +72,18 @@ export default function DashboardLayout({ role, children }) {
 
   return (
     <div className="mx-auto flex max-w-7xl gap-0 px-0 sm:px-4 lg:gap-6 lg:px-6">
-      <aside className="sticky top-24 hidden max-h-[calc(100vh-7.5rem)] w-64 shrink-0 overflow-hidden rounded-3xl bg-ink text-cream shadow-warm lg:block">
+      <aside className="sticky top-24 hidden max-h-[calc(100vh-7.5rem)] w-64 shrink-0 overflow-hidden rounded-3xl bg-ink text-cream shadow-warm xl:block">
         {sidebar}
       </aside>
-      <div className="min-w-0 flex-1 px-4 py-6 sm:px-2 lg:py-8">
+      <div className="w-full min-w-0 flex-1 px-4 py-6 sm:px-2 lg:py-8">
         <button
           onClick={() => setMobileOpen((o) => !o)}
-          className="mb-4 flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-sm font-semibold lg:hidden dark:border-white/20"
+          className="mb-4 flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-sm font-semibold xl:hidden dark:border-white/20"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />} Dashboard menu
         </button>
         {mobileOpen && (
-          <div className="mb-4 overflow-hidden rounded-3xl bg-ink text-cream shadow-warm lg:hidden">
+          <div className="mb-4 overflow-hidden rounded-3xl bg-ink text-cream shadow-warm xl:hidden">
             {sidebar}
           </div>
         )}

@@ -19,7 +19,7 @@ export default function VendorOverview() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="space-y-4"><Skeleton className="h-10 w-64" /><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-28" />)}</div></div>;
+  if (loading) return <div className="space-y-4"><Skeleton className="h-10 w-64 max-w-full" /><div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,168px),1fr))]">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-28" />)}</div></div>;
 
   const pending = orders.filter((o) => o.status === "pending");
 
@@ -30,7 +30,7 @@ export default function VendorOverview() {
         subtitle={stats?.plan === "premium" ? "Premium kitchen — unlimited active items and featured placement." : "Free plan — up to 3 active items. Upgrade any time from Subscription."}
         action={<Link href="/dashboard/vendor/menu/add"><Button>Add Menu Item</Button></Link>}
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,168px),1fr))]">
         <StatCard label="Total menu items" value={stats?.totalItems} icon={Pizza} />
         <StatCard label="Active (live)" value={stats?.activeItems} icon={CheckCircle2} tone="text-basil" />
         <StatCard label="Pending approval" value={stats?.pendingItems} icon={Clock3} tone="text-amber-600" />
