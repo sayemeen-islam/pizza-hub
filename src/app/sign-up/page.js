@@ -4,9 +4,20 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Pizza } from "lucide-react";
-import { signUp } from "@/lib/auth-client";
+import { signIn, signUp } from "@/lib/auth-client";
 import { apiFetch, dashboardPath, uploadToImgBB, clearTokenCache  } from "@/lib/api";
 import { Button, Card, Input, Select, Spinner } from "@/components/ui";
+
+function GoogleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+      <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
+      <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.5 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z" />
+      <path fill="#FBBC05" d="M5.4 14.4A7.2 7.2 0 0 1 5 12c0-.8.1-1.6.4-2.4V6.5H1.4a12 12 0 0 0 0 11z" />
+      <path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.4 6.5l4 3.1C6.3 6.8 8.9 4.7 12 4.7z" />
+    </svg>
+  );
+}
 
 function validatePassword(pw) {
   if (pw.length < 6) return "Password must be at least 6 characters";
@@ -67,6 +78,14 @@ const submit = async (e) => {
   }
 };
 
+  // Same Google OAuth flow as the Sign In page. New Google users get the
+  // default "customer" role from Better Auth (no role input in OAuth), and
+  // existing accounts simply sign in. Role selection above applies to
+  // email/password registration only, matching the existing behavior.
+  const google = async () => {
+    await signIn.social({ provider: "google", callbackURL: "/" });
+  };
+
   return (
     <div className="mx-auto grid max-w-5xl items-stretch gap-6 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-16">
       <aside className="relative hidden overflow-hidden rounded-[2rem] bg-ink text-cream lg:flex lg:flex-col lg:justify-between lg:p-10">
@@ -110,6 +129,8 @@ const submit = async (e) => {
           </label>
           <Button type="submit" className="w-full" disabled={loading}>{loading ? <><Spinner /> Creating account…</> : "Sign Up"}</Button>
         </form>
+        <div className="my-4 flex items-center gap-3 text-xs text-ink/40"><span className="h-px flex-1 bg-ink/10 dark:bg-white/15" /> or <span className="h-px flex-1 bg-ink/10 dark:bg-white/15" /></div>
+        <Button variant="outline" className="w-full" onClick={google}><GoogleIcon /> Continue with Google</Button>
         <p className="mt-5 text-center text-sm text-ink/60 dark:text-white/60">
           Already have an account? <Link href="/sign-in" className="font-semibold text-tomato">Sign in</Link>
         </p>
