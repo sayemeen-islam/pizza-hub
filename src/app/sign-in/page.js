@@ -86,7 +86,7 @@ const submit = async (e) => {
           <Input label="Password" type="password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Your password" />
           <Button type="submit" className="w-full" disabled={loading}>{loading ? <><Spinner /> Signing in…</> : "Sign In"}</Button>
         </form>
-        <div className="my-4 flex items-center gap-3 text-xs text-ink/40"><span className="h-px flex-1 bg-ink/10 dark:bg-white/15" /> or <span className="h-px flex-1 bg-ink/10 dark:bg-white/15" /></div>
+        <div className="my-4 flex items-center gap-3 text-xs text-ink/40 dark:text-white/45"><span className="h-px flex-1 bg-ink/10 dark:bg-white/15" /> or <span className="h-px flex-1 bg-ink/10 dark:bg-white/15" /></div>
         <Button variant="outline" className="w-full" onClick={google}><GoogleIcon /> Continue with Google</Button>
         <p className="mt-5 text-center text-sm text-ink/60 dark:text-white/60">
           New to PizzaHub? <Link href="/sign-up" className="font-semibold text-tomato">Create an account</Link>
