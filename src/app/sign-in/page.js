@@ -26,15 +26,17 @@ function SignInForm() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
 
-  const afterLogin = async () => {
-    try {
-      const r = await apiFetch("/api/users/me");
-      router.push(next || dashboardPath(r.data.role));
-    } catch {
-      router.push(next || "/");
-    }
-    router.refresh();
-  };
+const afterLogin = async () => {
+  try {
+    const r = await apiFetch("/api/users/me");
+
+    router.replace(dashboardPath(r.data.role));
+  } catch {
+    router.replace("/");
+  }
+
+  router.refresh();
+};
 
 const submit = async (e) => {
   e.preventDefault();
